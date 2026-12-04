@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esther House | A safe place in Pietermaritzburg</title>
+<meta name="description" content="Esther House offers safe shelter, counselling and social work support for women and children in Pietermaritzburg, KwaZulu-Natal.">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2B2233; --ink-2:#5E5566; --ivory:#F8F3EC; --paper:#FFFFFF; --blush:#F3E3DA; --sage:#DDE6DA; --sage-ink:#3F5A47;
+  --clay:#B95E43; --clay-soft:#F6DED3; --gold:#E7B66B; --line:rgba(43,34,51,.12);
+  --serif:'Fraunces', Georgia, serif; --body:'Inter', system-ui, Arial, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--ivory);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,4vw,3rem)}
+h1 em,h2 em{font-style:italic;color:var(--clay)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--sage-ink);background:var(--sage);padding:6px 12px;border-radius:99px;margin-bottom:16px}
+.lede{color:var(--ink-2);max-width:56ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:99px;font-weight:600;font-size:16px;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:18px;height:18px}
+.btn-main{background:var(--clay);color:#fff}
+.btn-main:hover{background:#A9533A}
+.btn-soft{background:#fff;border:1px solid var(--line)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+
+/* quick exit */
+.exit{position:fixed;top:12px;right:12px;z-index:100;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:99px;border:0;background:#8E2F2A;color:#fff;font:600 14px var(--body);cursor:pointer;box-shadow:0 6px 20px rgba(43,34,51,.25)}
+.exit svg{width:16px;height:16px}
+.exit small{font-weight:500;opacity:.8}
+
+/* header */
+header.top{position:sticky;top:0;z-index:40;background:rgba(248,243,236,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px;padding-right:200px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:22px}
+.logo-mark{width:38px;height:38px;border-radius:12px;background:var(--ink);display:grid;place-items:center}
+nav.links{display:flex;gap:26px;font-size:15px;font-weight:500}
+nav.links a:hover{color:var(--clay)}
+
+/* hero */
+.hero{padding:56px 0 40px}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.7rem,6vw,4.8rem)}
+.hero .lede{font-size:19px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.assure{display:flex;flex-wrap:wrap;gap:18px;margin-top:26px;font-size:14.5px;color:var(--ink-2)}
+.assure span{display:inline-flex;align-items:center;gap:8px}
+.assure svg{width:16px;height:16px;color:var(--sage-ink)}
+.door{position:relative;border-radius:200px 200px 32px 32px;background:var(--blush);aspect-ratio:4/5;overflow:hidden;isolation:isolate}
+.door svg{position:absolute;inset:0;width:100%;height:100%}
+.note-card{position:absolute;right:-24px;bottom:36px;z-index:2;background:#fff;border-radius:20px;padding:16px 18px;max-width:250px;box-shadow:0 14px 40px rgba(43,34,51,.14);font-size:14.5px;line-height:1.45}
+.note-card b{display:block;font-family:var(--serif);font-weight:600;font-size:17px;margin-bottom:4px}
+.hero-visual{position:relative}
+
+/* urgent band */
+.urgent{background:var(--ink);color:#fff;border-radius:28px;padding:30px clamp(20px,4vw,44px);display:grid;grid-template-columns:1.1fr 2fr;gap:28px;align-items:center}
+.urgent h2{font-size:clamp(1.6rem,3vw,2.2rem);color:#fff}
+.urgent p{color:#CFC6D6;font-size:15px;margin-top:8px}
+.lines{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.line{display:block;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:16px 18px;transition:background .2s}
+.line:hover{background:rgba(255,255,255,.14)}
+.line small{display:block;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.line b{display:block;font-family:var(--serif);font-weight:400;font-size:26px;margin-top:4px}
+.line span{font-size:13.5px;color:#CFC6D6}
+.fine{font-size:12.5px;color:#A99FB2;margin-top:14px}
+
+section{padding:96px 0}
+.panel{background:var(--paper);border-radius:36px;padding:72px clamp(20px,5vw,64px)}
+.head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.svc{background:var(--ivory);border-radius:24px;padding:28px 24px;transition:transform .2s}
+.svc:hover{transform:translateY(-3px)}
+.svc .ico{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;margin-bottom:20px}
+.svc .ico svg{width:24px;height:24px}
+.svc h3{font-size:22px;margin-bottom:8px}
+.svc p{color:var(--ink-2);font-size:15.5px}
+.c1 .ico{background:var(--clay-soft);color:var(--clay)}
+.c2 .ico{background:var(--sage);color:var(--sage-ink)}
+.c3 .ico{background:#F6EBCF;color:#9A6B1F}
+.c4 .ico{background:#E6E0EE;color:#5B4775}
+
+/* promise / scroll text */
+.promise{padding:110px 0}
+.promise p{font-family:var(--serif);font-size:clamp(1.7rem,3.6vw,2.8rem);line-height:1.3;max-width:24ch;margin-inline:auto;text-align:center}
+.promise p span{transition:opacity .3s}
+
+/* journey */
+.journey{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.step{position:relative;padding:28px 24px;border-radius:24px;background:#fff;border:1px solid var(--line)}
+.step .n{font-family:var(--serif);font-style:italic;font-size:44px;line-height:1;color:var(--clay)}
+.step h3{font-size:21px;margin:16px 0 8px}
+.step p{color:var(--ink-2);font-size:15.5px}
+
+/* help */
+.help-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px}
+.help{border-radius:26px;padding:32px 28px;display:flex;flex-direction:column;gap:12px;transition:transform .2s}
+.help:hover{transform:translateY(-3px)}
+.help h3{font-size:26px}
+.help p{font-size:15.5px}
+.help ul{list-style:none;display:grid;gap:6px;font-size:15px;margin-top:4px}
+.help li{display:flex;gap:8px}
+.help li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:currentColor;margin-top:10px;opacity:.6}
+.h1{background:var(--ink);color:#fff}
+.h1 p,.h1 li{color:#D8D0DE}
+.h2{background:var(--blush)}
+.h3{background:var(--sage)}
+.h2 p,.h3 p{color:var(--ink-2)}
+.bank{background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.3);border-radius:16px;padding:14px 16px;font-size:14px;color:#D8D0DE;margin-top:auto}
+.bank b{color:#fff}
+.help .btn{margin-top:auto;align-self:flex-start}
+
+/* faq + contact */
+.two{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:start}
+details{background:var(--ivory);border-radius:18px;padding:0 22px;margin-bottom:12px}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+.pm{width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;transition:transform .25s}
+details[open] .pm{transform:rotate(45deg)}
+details p{padding:0 0 20px;color:var(--ink-2);font-size:15.5px}
+form.f{background:var(--ivory);border-radius:26px;padding:28px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,select,textarea{font:inherit;font-size:16px;min-height:50px;padding:12px 14px;border-radius:14px;border:1px solid rgba(43,34,51,.2);background:#fff;color:var(--ink)}
+textarea{min-height:100px;resize:vertical}
+.safe{display:flex;gap:12px;align-items:flex-start;background:var(--sage);color:var(--sage-ink);border-radius:16px;padding:14px 16px;font-size:14.5px}
+.safe svg{width:20px;height:20px;flex:none;margin-top:2px}
+form .btn{border:0;cursor:pointer;justify-content:center}
+.msg{font-size:14px;min-height:1em}
+.msg.err{color:#A12A22}
+.msg.ok{color:var(--sage-ink)}
+
+/* final */
+.final{background:var(--clay);color:#fff;border-radius:36px;padding:80px clamp(20px,5vw,64px);text-align:center;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;left:50%;bottom:-60%;width:90%;aspect-ratio:1;transform:translateX(-50%);background:radial-gradient(circle,rgba(231,182,107,.45),transparent 62%)}
+.final h2{color:#fff;font-size:clamp(2.2rem,5vw,3.6rem);position:relative}
+.final h2 em{color:#FCE3C4}
+.final p{position:relative;max-width:48ch;margin:14px auto 0;color:#FBE7DD}
+.final .ctas{justify-content:center;position:relative}
+.final .btn-main{background:#fff;color:var(--clay)}
+.final .btn-soft{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+
+footer{padding:60px 0 120px;font-size:15px;color:var(--ink-2)}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:28px}
+.foot h4{font-family:var(--serif);font-weight:600;font-size:17px;color:var(--ink);margin-bottom:10px}
+.foot li{list-style:none;margin-bottom:6px}
+.copy{border-top:1px solid var(--line);margin-top:36px;padding-top:18px;font-size:13.5px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.ph{background:#FFF4D6;color:#7A5A12;border-radius:6px;padding:1px 6px;font-size:.9em;white-space:nowrap}
+
+.mbar{display:none}
+
+.rv{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+  .js .rv{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+  .js .rv.in{opacity:1;transform:none}
+  .glow{animation:glow 6s ease-in-out infinite}
+  .float{animation:float 7s ease-in-out infinite}
+  .float.f2{animation-delay:-3s}
+  @keyframes glow{0%,100%{opacity:.85}50%{opacity:1}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+}
+
+@media (max-width:1000px){
+  nav.links{display:none}
+  .hero-grid,.two,.urgent{grid-template-columns:1fr}
+  .hero-visual{max-width:440px;margin-inline:auto;width:100%}
+  .services,.journey{grid-template-columns:1fr 1fr}
+  .help-grid{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  header.top .wrap{padding-right:150px}
+  .exit small{display:none}
+  .hero{padding:32px 0 24px}
+  .hero .lede{font-size:17px}
+  .ctas .btn{width:100%;justify-content:center}
+  .note-card{left:12px;right:12px;bottom:12px;max-width:none}
+  .lines,.services,.journey,.foot{grid-template-columns:1fr}
+  section{padding:64px 0}
+  .panel,.final{border-radius:26px;padding:48px 20px}
+  .urgent{border-radius:24px}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:10px;right:10px;bottom:10px;z-index:50;background:var(--ink);border-radius:20px;padding:8px;box-shadow:0 10px 30px rgba(43,34,51,.35)}
+  .mbar a{min-height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:600;font-size:15px;color:#fff;background:rgba(255,255,255,.1)}
+  .mbar a.go{background:var(--clay)}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-child" viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M7 11h10M12 11v5m0 0-3 4m3-4 3 4"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 20v-8m0 0C12 8 9 5 5 5c0 4 3 7 7 7Zm0 0c0-3 2.5-6 7-6 0 3.5-2.5 6-7 6Z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+</svg>
+
+<button class="exit" id="exit" type="button" aria-label="Quick exit: leave this site now"><svg aria-hidden="true"><use href="#i-x"/></svg>Leave now <small>(Esc)</small></button>
+
+<header class="top"><div class="wrap">
+  <a href="#top" class="logo" aria-label="Esther House home">
+    <span class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="color:#F6DED3"><use href="#i-home"/></svg></span>Esther House
+  </a>
+  <nav class="links" aria-label="Main"><a href="#help-now">Get help</a><a href="#what-we-do">What we do</a><a href="#support">Support us</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero" style="padding-bottom:40px">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Pietermaritzburg · KwaZulu-Natal</span>
+      <h1>A safe place to <em>breathe</em>, heal and begin again.</h1>
+      <p class="lede">Esther House gives women and children leaving abuse a safe place to stay, someone to talk to, and support to build a new life.</p>
+      <div class="ctas">
+        <a class="btn btn-main" href="#contact"><svg aria-hidden="true"><use href="#i-chat"/></svg>I need help</a>
+        <a class="btn btn-soft" href="#support"><svg aria-hidden="true" style="color:var(--clay)"><use href="#i-heart"/></svg>Support our work</a>
+      </div>
+      <div class="assure">
+        <span><svg aria-hidden="true"><use href="#i-lock"/></svg>Confidential</span>
+        <span><svg aria-hidden="true"><use href="#i-check"/></svg>No judgement</span>
+        <span><svg aria-hidden="true"><use href="#i-check"/></svg>Trained social workers</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="door" role="img" aria-label="An open door with warm light coming through, and a small plant on the step.">
+        <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <radialGradient id="light" cx="50%" cy="55%" r="60%"><stop offset="0" stop-color="#FFE7B8"/><stop offset=".55" stop-color="#F3C98A" stop-opacity=".55"/><stop offset="1" stop-color="#F3E3DA" stop-opacity="0"/></radialGradient>
+            <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9CFC1"/><stop offset="1" stop-color="#DDBBA9"/></linearGradient>
+          </defs>
+          <rect width="400" height="500" fill="#F3E3DA"/>
+          <circle class="glow" cx="200" cy="270" r="230" fill="url(#light)"/>
+          <path d="M120 400V170a80 80 0 0 1 160 0v230Z" fill="#FFF3DC"/>
+          <path d="M120 400V170a80 80 0 0 1 160 0v230" fill="none" stroke="#B95E43" stroke-width="10"/>
+          <path d="M280 400 330 430V150l-50 20Z" fill="#C97A5E"/>
+          <circle cx="318" cy="292" r="5" fill="#E7B66B"/>
+          <path d="M0 400h400v100H0z" fill="url(#floor)"/>
+          <path d="M120 400 60 500h280l-60-100Z" fill="#FFE8C4" opacity=".75"/>
+          <g class="float"><path d="M96 395c0-14 8-22 8-22s8 8 8 22Z" fill="#7C9A82"/><path d="M104 373c-10-10-22-10-22-10s0 14 14 18M104 373c8-12 20-13 20-13s-1 14-14 17" fill="#9CB79F"/><rect x="88" y="393" width="32" height="24" rx="4" fill="#B95E43"/></g>
+          <g class="float f2" fill="#E7B66B" opacity=".8"><circle cx="70" cy="120" r="4"/><circle cx="340" cy="90" r="3"/><circle cx="360" cy="220" r="4"/><circle cx="46" cy="260" r="3"/></g>
+        </svg>
+      </div>
+      <div class="note-card"><b>You are not alone.</b>Reach out on WhatsApp or by phone. We'll answer and talk you through your options.</div>
+    </div>
+  </div>
+</section>
+
+<section id="help-now" style="padding:0 0 20px">
+  <div class="wrap urgent rv">
+    <div><h2>In danger right now?</h2><p>If you can, call one of these numbers. They are free and answered day and night.</p></div>
+    <div>
+      <div class="lines">
+        <a class="line" href="tel:10111"><small>Police</small><b>10111</b><span>Emergency</span></a>
+        <a class="line" href="tel:0800428428"><small>GBV Command Centre</small><b>0800 428 428</b><span>24 hours, free</span></a>
+        <a class="line" href="tel:116"><small>Childline</small><b>116</b><span>For children, free</span></a>
+      </div>
+      <p class="fine">Sample only: helpline numbers to be confirmed by Esther House before launch.</p>
+    </div>
+  </div>
+</section>
+
+<section id="what-we-do">
+  <div class="wrap panel">
+    <div class="head-row rv">
+      <div><span class="eyebrow">What we do</span><h2>Care for the whole <em>person</em>.</h2></div>
+      <p class="lede" style="margin:0">Leaving is only the first step. We walk with each woman and child through what comes next.</p>
+    </div>
+    <div class="services">
+      <div class="svc c1 rv"><div class="ico"><svg aria-hidden="true"><use href="#i-home"/></svg></div><h3>Safe shelter</h3><p>A secure, private place to stay, with meals, a bed and the basics you need.</p></div>
+      <div class="svc c2 rv"><div class="ico"><svg aria-hidden="true"><use href="#i-chat"/></svg></div><h3>Counselling</h3><p>Social workers who listen, help you process what happened and plan safely.</p></div>
+      <div class="svc c3 rv"><div class="ico"><svg aria-hidden="true"><use href="#i-child"/></svg></div><h3>Support for children</h3><p>Care and stability for children, so they can feel safe and keep learning.</p></div>
+      <div class="svc c4 rv"><div class="ico"><svg aria-hidden="true"><use href="#i-sprout"/></svg></div><h3>A new start</h3><p>Help with documents, legal steps, skills and finding a home of your own.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="promise" aria-label="Our promise">
+  <div class="wrap"><p id="scrolltext">Whoever you are and whatever happened, you deserve to be safe, to be believed, and to be treated with dignity.</p></div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head-row rv">
+      <div><span class="eyebrow">How it works</span><h2>From the first message to a <em>fresh start</em>.</h2></div>
+    </div>
+    <div class="journey">
+      <div class="step rv"><div class="n">01</div><h3>Reach out</h3><p>Send a WhatsApp or call. You only share what you're ready to share.</p></div>
+      <div class="step rv"><div class="n">02</div><h3>A safe place</h3><p>If you need somewhere to stay, we help you get here safely.</p></div>
+      <div class="step rv"><div class="n">03</div><h3>Support</h3><p>Counselling, care for your children and help with practical steps.</p></div>
+      <div class="step rv"><div class="n">04</div><h3>Moving forward</h3><p>When you're ready, we help you plan your next home and your future.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="support" style="padding-top:0">
+  <div class="wrap panel">
+    <div class="head-row rv">
+      <div><span class="eyebrow">Support us</span><h2>Help keep the door <em>open</em>.</h2></div>
+      <p class="lede" style="margin:0">Every bed, meal and counselling session is made possible by people who give.</p>
+    </div>
+    <div class="help-grid">
+      <div class="help h1 rv">
+        <h3>Give money</h3>
+        <p>A monthly gift, big or small, helps us plan and keep the house running.</p>
+        <div class="bank"><b>Banking details</b><br>Bank: <span class="ph">your bank</span><br>Account: <span class="ph">account number</span><br>Reference: your name</div>
+      </div>
+      <div class="help h2 rv">
+        <h3>Donate goods</h3>
+        <p>Drop-offs by arrangement. Things we often need:</p>
+        <ul><li>Toiletries and sanitary products</li><li>Children's clothes and school items</li><li>Blankets and bedding</li><li>Non-perishable food</li></ul>
+        <a class="btn btn-soft" href="#contact">Arrange a drop-off</a>
+      </div>
+      <div class="help h3 rv">
+        <h3>Volunteer</h3>
+        <p>Share a skill, help with events, or partner with us as a business or church.</p>
+        <a class="btn btn-soft" href="#contact">Get involved</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:0">
+  <div class="wrap panel two">
+    <div class="rv">
+      <span class="eyebrow">Questions</span><h2>What you might be <em>wondering</em>.</h2>
+      <div style="margin-top:28px">
+        <details open><summary>Is it confidential?<span class="pm"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary><p>Yes. What you share stays with our team. We don't share your details or where you are with anyone without your permission.</p></details>
+        <details><summary>Can I bring my children?<span class="pm"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary><p>Talk to us about your situation and we'll tell you what we can offer for you and your children.</p></details>
+        <details><summary>Why isn't your address shown?<span class="pm"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary><p>To keep everyone in the house safe, we share our location only with people we're helping, and with donors by arrangement.</p></details>
+        <details><summary>Do I have to pay?<span class="pm"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary><p>Reach out and we'll explain how it works. Not having money should never stop you from asking for help.</p></details>
+      </div>
+    </div>
+    <div class="rv">
+      <span class="eyebrow">Get in touch</span><h2 style="font-size:clamp(1.8rem,3vw,2.4rem)">Send us a message.</h2>
+      <p class="lede" style="margin-bottom:20px">Call or WhatsApp <span class="ph">your number</span>, or use this form. It opens WhatsApp with your message ready to send.</p>
+      <form class="f" id="cform" novalidate>
+        <div class="safe"><svg aria-hidden="true"><use href="#i-lock"/></svg><span>If someone checks your phone, use a phone they can't see, and delete the chat after sending.</span></div>
+        <label>Your first name (or any name)<input name="name" autocomplete="off"></label>
+        <label>I'm reaching out about<select name="reason"><option>I need help or a safe place</option><option>Someone I know needs help</option><option>Donating money or goods</option><option>Volunteering or partnering</option><option>Something else</option></select></label>
+        <label>Message<textarea name="msg" placeholder="Only share what you're comfortable with"></textarea></label>
+        <p class="msg" id="fmsg" role="status"></p>
+        <button class="btn btn-main" type="submit"><svg aria-hidden="true"><use href="#i-chat"/></svg>Open in WhatsApp</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap final rv">
+    <h2>Every woman deserves a <em>safe home</em>.</h2>
+    <p>Whether you need help or want to give it, the door is open.</p>
+    <div class="ctas">
+      <a class="btn btn-main" href="#contact">I need help</a>
+      <a class="btn btn-soft" href="#support">Support our work</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot">
+    <div><a href="#top" class="logo"><span class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="color:#F6DED3"><use href="#i-home"/></svg></span>Esther House</a><p style="margin-top:14px;max-width:34ch">Safe shelter, counselling and support for women and children in Pietermaritzburg, KwaZulu-Natal.</p></div>
+    <div><h4>Contact</h4><ul><li>Phone: <span class="ph">your number</span></li><li>WhatsApp: <span class="ph">your number</span></li><li>Pietermaritzburg, KZN</li></ul></div>
+    <div><h4>Help lines</h4><ul><li><a href="tel:10111">Police 10111</a></li><li><a href="tel:0800428428">GBV 0800 428 428</a></li><li><a href="tel:116">Childline 116</a></li></ul></div>
+  </div>
+  <div class="copy"><span>© 2026 Esther House</span><span>Sample site by ISO</span></div>
+</div></footer>
+
+<nav class="mbar" aria-label="Quick help">
+  <a href="#help-now"><svg width="17" height="17" aria-hidden="true"><use href="#i-phone"/></svg>Help lines</a>
+  <a class="go" href="#contact"><svg width="17" height="17" aria-hidden="true"><use href="#i-chat"/></svg>Message us</a>
+</nav>
+
+<script>
+(function(){
+  function leave(){
+    try{window.open('https://www.google.com/','_blank','noopener')}catch(e){}
+    window.location.replace('https://www.google.com/search?q=weather+today');
+  }
+  document.getElementById('exit').addEventListener('click',leave);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')leave()});
+})();
+document.documentElement.classList.add('js');
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e,i){e.style.transitionDelay=((i%4)*70)+'ms';io.observe(e)});
+})();
+(function(){
+  if(!window.matchMedia('(prefers-reduced-motion: no-preference)').matches)return;
+  var p=document.getElementById('scrolltext');
+  p.innerHTML=p.textContent.split(' ').map(function(w){return '<span>'+w+'</span>'}).join(' ');
+  var ws=p.querySelectorAll('span'),tick=false;
+  function upd(){
+    var r=p.getBoundingClientRect(),vh=innerHeight;
+    var prog=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35)));
+    ws.forEach(function(w,i){w.style.opacity=(i/ws.length)<prog?1:.22});
+    tick=false;
+  }
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
+})();
+(function(){
+  var f=document.getElementById('cform'),m=document.getElementById('fmsg');
+  f.addEventListener('input',function(){m.textContent='';m.className='msg'});
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var d=new FormData(f),msg=(d.get('msg')||'').trim();
+    if(!msg){m.textContent='Please write a short message first.';m.className='msg err';return}
+    m.textContent='Sample: on the live site this opens WhatsApp to Esther House with your message ready.';m.className='msg ok';
+  });
+})();
+</script>
+</body>
+</html>
