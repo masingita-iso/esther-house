@@ -346,7 +346,7 @@ footer{padding:60px 0 120px;font-size:15px;color:var(--ink-2)}
     </div>
     <div class="rv">
       <span class="eyebrow">Get in touch</span><h2 style="font-size:clamp(1.8rem,3vw,2.4rem)">Send us a message.</h2>
-      <p class="lede" style="margin-bottom:20px">Call or WhatsApp <span class="ph">your number</span>, or use this form. It opens WhatsApp with your message ready to send.</p>
+      <p class="lede" style="margin-bottom:20px">Call or WhatsApp <a href="tel:+27618612674" style="font-weight:600;color:var(--clay)">061 861 2674</a>, or use this form. It opens WhatsApp with your message ready to send.</p>
       <form class="f" id="cform" novalidate>
         <div class="safe"><svg aria-hidden="true"><use href="#i-lock"/></svg><span>If someone checks your phone, use a phone they can't see, and delete the chat after sending.</span></div>
         <label>Your first name (or any name)<input name="name" autocomplete="off"></label>
@@ -374,7 +374,7 @@ footer{padding:60px 0 120px;font-size:15px;color:var(--ink-2)}
 <footer><div class="wrap">
   <div class="foot">
     <div><a href="#top" class="logo"><span class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="color:#F6DED3"><use href="#i-home"/></svg></span>Esther House</a><p style="margin-top:14px;max-width:34ch">Safe shelter, counselling and support for women and children in Pietermaritzburg, KwaZulu-Natal.</p></div>
-    <div><h4>Contact</h4><ul><li>Phone: <span class="ph">your number</span></li><li>WhatsApp: <span class="ph">your number</span></li><li>Pietermaritzburg, KZN</li></ul></div>
+    <div><h4>Contact</h4><ul><li>Phone: <a href="tel:+27618612674">061 861 2674</a></li><li>WhatsApp: <a href="https://wa.me/27618612674" target="_blank" rel="noopener">061 861 2674</a></li><li>Pietermaritzburg, KZN</li></ul></div>
     <div><h4>Help lines</h4><ul><li><a href="tel:10111">Police 10111</a></li><li><a href="tel:0800428428">GBV 0800 428 428</a></li><li><a href="tel:116">Childline 116</a></li></ul></div>
   </div>
   <div class="copy"><span>© 2026 Esther House</span><span>Sample site by ISO</span></div>
@@ -421,7 +421,7 @@ document.documentElement.classList.add('js');
     e.preventDefault();
     var d=new FormData(f),msg=(d.get('msg')||'').trim();
     if(!msg){m.textContent='Please write a short message first.';m.className='msg err';return}
-    m.textContent='Sample: on the live site this opens WhatsApp to Esther House with your message ready.';m.className='msg ok';
+    var t='Hi Esther House. '+(d.get('name')?'My name is '+d.get('name').trim()+'. ':'')+'I am reaching out about: '+d.get('reason')+'. '+msg;m.textContent='Opening WhatsApp...';m.className='msg ok';window.open('https://wa.me/27618612674?text='+encodeURIComponent(t),'_blank','noopener');
   });
 })();
 </script>
